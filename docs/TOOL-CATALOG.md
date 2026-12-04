@@ -1,63 +1,64 @@
 # Tool Catalog
 
-This catalog is a map of the repository, not a guarantee that every utility
-has identical dependencies or a command-line interface. Read the entry-point
-file before running a tool, especially where it changes, renames, merges, or
-deletes files.
+This catalog is a map of the curated public tools. Browser tools live in
+`web/`; Python tools that need local filesystem or native access live in
+`tools/`. Read the entry-point file before running a local tool, especially
+where it changes, renames, merges, or deletes files.
+
+## Browser tools
+
+The GitHub Pages application provides these privacy-first tools without a
+backend or account:
+
+| Tool | Features |
+| --- | --- |
+| Persian Calendar | Gregorian/Jalali conversion and date difference. |
+| Text Toolkit | Text statistics, cleanup, case conversion, deduplication, and comparison. |
+| Data Lab | Small CSV/JSON conversion and local download. |
+| Image Studio | Local image resize and PNG/JPEG/WebP conversion. |
+| Developer Tools | Passwords, UUIDs, Base64, and SHA-256. |
+| Code Counter | Count source, comment, blank, and total lines in selected files. |
+| Clipboard | Browser clipboard read and write where permission is granted. |
+| File Helper | Inspect selected files and sanitize file names. |
 
 ## File and document tools
 
 | Tool | Location | Purpose |
 | --- | --- | --- |
-| Backup Tool | `backup_tool/` | Create local backups. |
-| Bulk Rename | `bulk_rename/` | Preview and apply batch file renames. |
-| Duplicate Finder | `dup_finder/` | Locate duplicate files. |
-| File Converter | `file_convert/` | Convert supported file formats. |
-| File Search and Organizer | `files/` | Search for files and organize local folders. |
-| Document Editor | `doc_editor/` | PDF, Word, Excel, CSV, image, and archive utilities. |
-| PDF Slides to Word | `pdfslidestoword/` | Convert PDF slides into a Word document. |
-| Text to Word | `textintoword/` | Create Word documents from text. |
+| Backup Tool | `tools/cli/backup-tool/` | Create versioned local backups. |
+| Bulk Rename | `tools/cli/bulk-rename/` | Preview and apply batch file renames. |
+| Duplicate Finder | `tools/cli/duplicate-finder/` | Locate duplicate files. |
+| Disk Analyzer | `tools/cli/disk-analyzer/` | Inspect disk use and large files. |
+| File Converter | `tools/cli/file-convert/` | Extended format conversion on a local machine. |
 
 ## Text and code tools
 
 | Tool | Location | Purpose |
 | --- | --- | --- |
-| Code Count | `code_cnt/` | Count source code lines. |
-| Code Doctor | `code_doctor/` | Inspect code quality, TODOs, duplication, and common risks. |
-| Safe Dictionary | `safe_dict/` | Helpers for reading and transforming nested dictionaries. |
-| Text Diff | `text_diff/` | Compare text files. |
-| Text Toolkit | `text_toolkit/` | General text-processing helpers. |
+| Code Count | `tools/cli/code-count/` | Count source code lines. |
+| Code Doctor | `tools/cli/code-doctor/` | Inspect code quality, TODOs, duplication, and common risks. |
+| Safe Dictionary | `tools/libraries/safe-dict/` | Helpers for reading and transforming nested dictionaries. |
+| Text Diff | `tools/cli/text-diff/` | Compare text files. |
+| Text Toolkit | `tools/cli/text-toolkit/` | General text-processing helpers. |
 
 ## Media tools
 
 | Tool | Location | Purpose |
 | --- | --- | --- |
-| Multimedia | `multimedia/` | Audio, video, subtitle, image, compression, merge, and transcription utilities. |
-| Clipboard Tool | `clip_tool/` | Clipboard-related utilities. |
-| Scroll | `scroll/` | Desktop scrolling helper. |
+| Clipboard Tool | `tools/cli/clipboard-tool/` | Clipboard-related command-line utilities. |
 
 ## Data, system, and network tools
 
 | Tool | Location | Purpose |
 | --- | --- | --- |
-| Data Kit | `data_kit/` | Small data-processing helpers. |
-| Disk Analyzer | `disk_analyzer/` | Inspect disk usage. |
-| Network Toolkit | `net_toolkit/` | Network-related utilities. |
-| Mock Server | `mock_server/` | Local mock-server helper. |
-| Weather Provider | `weather_provider/` | Weather lookup utility. |
-| Logger | `logger/` | Logging helper. |
-| Link Downloader | `link_downloader/` | Download links or related assets. |
-| YouTube Downloader | `ytdownloader/` | Video-download utility. Respect platform terms and copyright. |
+| Data Kit | `tools/cli/data-kit/` | Small CSV/JSON processing helpers. |
+| Offline Reference | `tools/cli/offline-reference/` | Local developer and reference utilities. |
 
 ## Utility and experimental tools
 
 | Tool | Location | Purpose |
 | --- | --- | --- |
-| Jalali Calendar | `jalali_calendar/` | Jalali-calendar utility. |
-| Calendar | `calender/` | Early calendar experiment. |
-| Password and Code | `pass_and_code/` | Password, encoding, and related experiments. Do not store real credentials in the repository. |
-| Deepbot | `deepbot/` | Experimental bot utility. |
-| Offline Reference | `offline_ref/` | Offline helper scripts. |
+| Jalali Calendar | `tools/cli/jalali-calendar/` | Offline Jalali-calendar utility. |
 
 ## Local-only and coursework folders
 
@@ -66,8 +67,9 @@ catalog because they contain coursework, large local experiments, media, or
 machine-specific environments:
 
 - `auto/`, `scrape/`, `make_py_fast/`, `stuff/`, `games/`, `LaTeX/`
-- `uni/` and `tel/` are not part of the public tool set until their session
-  files, personal data, and documentation have been reviewed.
+- `uni/`, `tel/`, `multimedia/`, and `doc_editor/` are not part of the initial
+  public release until their inputs, dependencies, and documentation have been
+  reviewed.
 
 ## Publication checklist for a tool
 

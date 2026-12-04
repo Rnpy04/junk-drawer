@@ -1,16 +1,27 @@
 # My Tools
 
-A curated collection of small Python utilities for file management, documents,
-media, text, code, and day-to-day automation.
+A privacy-first collection of browser and Python utilities for calendars, text,
+data, files, images, code, and day-to-day automation.
 
 The repository is being prepared as a public, source-first collection. Each
 tool is independent, so dependencies and usage can differ between directories.
 
+## Use it in your browser
+
+The dependency-free web application is in [`web/`](web/). After GitHub Pages
+is enabled, it will be available at:
+
+```text
+https://rnpy04.github.io/my_tools/
+```
+
+The browser tools process text and files locally. They do not upload user
+content to a backend.
+
 ## Tool catalog
 
 The complete catalog is maintained in [docs/TOOL-CATALOG.md](docs/TOOL-CATALOG.md).
-It groups the available utilities by purpose and identifies folders that are
-personal coursework or local-only experiments.
+It groups the browser tools, local command-line tools, and reusable libraries.
 
 ## Getting started
 
@@ -26,8 +37,8 @@ python path/to/main.py --help
 ```
 
 Many scripts are small standalone utilities and may need additional packages
-such as `PyPDF2`, `python-docx`, or media-processing tools. Tool-specific
-dependency files and runnable examples will be added incrementally.
+such as `PyPDF2`, `python-docx`, or media-processing tools. Browser tools need
+only a current web browser.
 
 ## Repository standards
 
@@ -39,10 +50,9 @@ dependency files and runnable examples will be added incrementally.
 
 ## Web interface
 
-This project is planned to include an English GitHub Pages catalog and a small
-browser-based interface for tools that can run entirely on the client. Python
-tools that need local filesystem access, native packages, or long-running work
-will remain downloadable source tools unless a separate backend is deployed.
+The GitHub Pages web application has an English UI for tools that can run
+entirely on the client. Python tools that need local filesystem access, native
+packages, or long-running work remain downloadable source tools.
 
 ## Contributing
 
