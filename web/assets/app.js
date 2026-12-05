@@ -1,219 +1,120 @@
 const panel = document.querySelector('#tool-panel');
 const tabs = document.querySelector('#tool-tabs');
+const languageToggle = document.querySelector('#language-toggle');
+
+const copy = {
+  en: {
+    pageTitle: 'My Tools — Private browser utilities',
+    navWeb: 'Web tools', navPython: 'Python tools', navSource: 'View source', langButton: 'فارسی',
+    eyebrow: 'PRIVATE BY DEFAULT', heroTitle: 'Useful tools. No uploads.',
+    heroCopy: 'A focused collection of browser-based utilities for everyday work. Your text and files stay in your browser.',
+    local: 'Runs locally', account: 'No account', open: 'Open source', explore: 'Explore web tools', browse: 'Browse the code',
+    trustEyebrow: 'BUILT FOR EVERYDAY WORK', trustTitle: 'Simple by design. Clear about limits.',
+    trustOne: 'Local-first', trustOneText: 'Browser tools process your data on your device, not on a remote service.',
+    trustTwo: 'Open source', trustTwoText: 'Inspect the implementation, suggest improvements, or adapt a tool to your workflow.',
+    trustThree: 'Safe boundaries', trustThreeText: 'Tools that need native or filesystem access remain source tools instead of pretending to run in a browser.',
+    webEyebrow: 'WEB TOOLS', choose: 'Choose a workspace', toolCount: '10 browser tools available',
+    pythonEyebrow: 'PYTHON TOOLS', pythonTitle: 'For local machine workflows', pythonText: 'Available as source code, not run by this website.',
+    footer: 'Built for local-first workflows. Review the MIT License, security policy, and source before using file-changing tools.',
+    toolCalendar: 'Persian calendar', toolText: 'Text toolkit', toolData: 'Data lab', toolImage: 'Image studio', toolDeveloper: 'Developer tools', toolCode: 'Code counter', toolClipboard: 'Clipboard', toolFiles: 'File helper', toolJson: 'JSON studio', toolUnit: 'Unit converter',
+    calendarDesc: 'Gregorian ↔ Jalali conversion and date difference.', textDesc: 'Clean, transform, analyze, and compare text.', dataDesc: 'Convert small CSV and JSON datasets without uploading them.', imageDesc: 'Resize and convert images in your browser.', developerDesc: 'Generate local passwords, UUIDs, hashes, and Base64 text.', codeDesc: 'Count lines in selected local source files.', clipboardDesc: 'Copy prepared text or request a local paste.', filesDesc: 'Inspect selected files and create safe names.', jsonDesc: 'Validate, format, minify, and inspect JSON locally.', unitDesc: 'Convert common length, mass, and temperature units.',
+    gregorian: 'Gregorian date', jalali: 'Jalali date (YYYY/MM/DD)', toJalali: 'Convert to Jalali', toGregorian: 'Convert to Gregorian', chooseDate: 'Choose a date to begin.', start: 'Start date', end: 'End date', dateDifference: 'Calculate difference', chooseBoth: 'Choose both dates.', daysBetween: 'days between the selected dates', validJalali: 'Enter a valid Jalali date.', jalaliFormat: 'Use YYYY/MM/DD.',
+    text: 'Text', compareWith: 'Compare with', textPlaceholder: 'Paste or type text here', comparePlaceholder: 'Optional second text for a line-by-line diff', analyze: 'Analyze', cleanSpaces: 'Clean spaces', titleCase: 'Title case', dedupe: 'Remove duplicate lines', compare: 'Compare text', downloadText: 'Download text', characters: 'characters', words: 'words', lines: 'lines', uniqueTerms: 'unique terms', spacesRemoved: 'Extra spaces removed.', titleDone: 'Converted to title case.', dedupeDone: 'Duplicate non-empty lines removed.',
+    csvJson: 'CSV or JSON', data: 'Data', dataPlaceholder: 'Paste CSV or JSON here', csvToJson: 'CSV → JSON', jsonToCsv: 'JSON → CSV', downloadResult: 'Download result', dataFirst: 'Convert data first.', dataLoaded: 'loaded locally.', csvError: 'CSV needs a header row and at least one data row.', jsonArrayError: 'JSON must be an array of objects.',
+    image: 'Image', format: 'Format', maxWidth: 'Maximum width (px)', originalWidth: 'Original width', quality: 'JPEG/WebP quality', convertDownload: 'Convert and download', chooseImage: 'Choose an image first.', imageReady: 'ready for local conversion.', converted: 'Converted',
+    passwordLength: 'Password length', developerText: 'Text for Base64 and SHA-256', developerPlaceholder: 'Type text here', generatePassword: 'Generate password', generateUuid: 'Generate UUID', base64Encode: 'Base64 encode', base64Decode: 'Base64 decode', hash: 'SHA-256 hash', encodeError: 'Could not encode this text.', decodeError: 'Enter valid Base64 text.',
+    sourceFiles: 'Select source files', countLines: 'Count lines', chooseFiles: 'Select one or more files.', totalLines: 'total lines', codeLines: 'code lines', commentLines: 'comment lines', blankLines: 'blank lines', file: 'File',
+    clipboardText: 'Text', clipboardPlaceholder: 'Write text to copy', copyText: 'Copy text', pasteText: 'Paste text', copied: 'Copied to your clipboard.', pasted: 'Pasted from your clipboard.', clipboardDenied: 'Clipboard access was denied by the browser.',
+    selectFiles: 'Select files', fileName: 'File name', inspectFiles: 'Inspect files', sanitize: 'Sanitize name', safeName: 'Safe name', noFiles: 'Select one or more files.', total: 'total',
+    jsonInput: 'JSON input', jsonPlaceholder: 'Paste JSON here', validate: 'Validate', formatJson: 'Format', minify: 'Minify', jsonValid: 'Valid JSON', jsonInvalid: 'Invalid JSON', object: 'object', array: 'array', value: 'value', keys: 'keys', items: 'items',
+    category: 'Category', from: 'From', to: 'To', amount: 'Amount', convert: 'Convert', resultLabel: 'Result', length: 'Length', mass: 'Mass', temperature: 'Temperature',
+  },
+  fa: {
+    pageTitle: 'مای‌تولز — ابزارهای خصوصی در مرورگر',
+    navWeb: 'ابزارهای وب', navPython: 'ابزارهای پایتون', navSource: 'مشاهدهٔ کد', langButton: 'English',
+    eyebrow: 'حریم خصوصی به‌صورت پیش‌فرض', heroTitle: 'ابزارهای کاربردی، بدون آپلود.',
+    heroCopy: 'مجموعه‌ای متمرکز از ابزارهای مرورگری برای کارهای روزمره؛ متن و فایل‌های شما در مرورگر می‌مانند.',
+    local: 'اجرای محلی', account: 'بدون حساب کاربری', open: 'متن‌باز', explore: 'مشاهدهٔ ابزارهای وب', browse: 'مشاهدهٔ کد',
+    trustEyebrow: 'برای کارهای روزمره', trustTitle: 'ساده در طراحی، شفاف دربارهٔ محدودیت‌ها.',
+    trustOne: 'اولویت با اجرا روی دستگاه', trustOneText: 'ابزارهای مرورگر دادهٔ شما را روی دستگاه پردازش می‌کنند، نه روی یک سرویس دوردست.',
+    trustTwo: 'متن‌باز', trustTwoText: 'پیاده‌سازی را بررسی کنید، پیشنهاد بدهید یا ابزار را برای جریان کار خود تغییر دهید.',
+    trustThree: 'مرزهای امن', trustThreeText: 'ابزارهای نیازمند دسترسی native یا فایل‌سیستم، به‌جای ادعای اجرای وب، به‌صورت سورس باقی می‌مانند.',
+    webEyebrow: 'ابزارهای وب', choose: 'یک فضای کاری انتخاب کنید', toolCount: '۱۰ ابزار مرورگری در دسترس است',
+    pythonEyebrow: 'ابزارهای پایتون', pythonTitle: 'برای کارهای محلی دستگاه', pythonText: 'به‌صورت سورس در دسترس‌اند و توسط این وب‌سایت اجرا نمی‌شوند.',
+    footer: 'برای جریان کاری local-first ساخته شده است. پیش از استفاده از ابزارهای تغییر‌دهندهٔ فایل، لایسنس MIT، سیاست امنیت و کد را بررسی کنید.',
+    toolCalendar: 'تقویم فارسی', toolText: 'ابزار متن', toolData: 'آزمایشگاه داده', toolImage: 'استودیوی تصویر', toolDeveloper: 'ابزار برنامه‌نویس', toolCode: 'شمارشگر کد', toolClipboard: 'کلیپ‌بورد', toolFiles: 'کمک‌یار فایل', toolJson: 'استودیوی JSON', toolUnit: 'تبدیل واحد',
+    calendarDesc: 'تبدیل میلادی ↔ جلالی و محاسبهٔ فاصلهٔ تاریخ.', textDesc: 'پاک‌سازی، تبدیل، تحلیل و مقایسهٔ متن.', dataDesc: 'تبدیل فایل‌های کوچک CSV و JSON بدون آپلود.', imageDesc: 'تغییر اندازه و تبدیل تصویر در مرورگر.', developerDesc: 'ساخت رمز، UUID، هش و متن Base64 به‌صورت محلی.', codeDesc: 'شمارش خط‌ها در فایل‌های سورس انتخاب‌شده.', clipboardDesc: 'کپی متن یا درخواست paste محلی.', filesDesc: 'بررسی فایل‌های انتخابی و ساخت نام امن.', jsonDesc: 'اعتبارسنجی، قالب‌بندی، فشرده‌سازی و بررسی JSON محلی.', unitDesc: 'تبدیل واحدهای پرکاربرد طول، جرم و دما.',
+    gregorian: 'تاریخ میلادی', jalali: 'تاریخ جلالی (YYYY/MM/DD)', toJalali: 'تبدیل به جلالی', toGregorian: 'تبدیل به میلادی', chooseDate: 'برای شروع یک تاریخ انتخاب کنید.', start: 'تاریخ شروع', end: 'تاریخ پایان', dateDifference: 'محاسبهٔ فاصله', chooseBoth: 'هر دو تاریخ را انتخاب کنید.', daysBetween: 'روز بین تاریخ‌های انتخابی', validJalali: 'یک تاریخ جلالی معتبر وارد کنید.', jalaliFormat: 'از قالب YYYY/MM/DD استفاده کنید.',
+    text: 'متن', compareWith: 'مقایسه با', textPlaceholder: 'متن را paste یا تایپ کنید', comparePlaceholder: 'متن دوم اختیاری برای مقایسهٔ خط‌به‌خط', analyze: 'تحلیل', cleanSpaces: 'پاک‌سازی فاصله‌ها', titleCase: 'حالت عنوان', dedupe: 'حذف خط‌های تکراری', compare: 'مقایسهٔ متن', downloadText: 'دانلود متن', characters: 'کاراکتر', words: 'کلمه', lines: 'خط', uniqueTerms: 'واژهٔ یکتا', spacesRemoved: 'فاصله‌های اضافی حذف شد.', titleDone: 'حالت عنوان اعمال شد.', dedupeDone: 'خط‌های غیرخالی تکراری حذف شدند.',
+    csvJson: 'CSV یا JSON', data: 'داده', dataPlaceholder: 'CSV یا JSON را paste کنید', csvToJson: 'CSV ← JSON', jsonToCsv: 'JSON ← CSV', downloadResult: 'دانلود نتیجه', dataFirst: 'ابتدا داده را تبدیل کنید.', dataLoaded: 'به‌صورت محلی بارگذاری شد.', csvError: 'CSV به header و حداقل یک سطر داده نیاز دارد.', jsonArrayError: 'JSON باید آرایه‌ای از objectها باشد.',
+    image: 'تصویر', format: 'فرمت', maxWidth: 'بیشینهٔ عرض (پیکسل)', originalWidth: 'عرض اصلی', quality: 'کیفیت JPEG/WebP', convertDownload: 'تبدیل و دانلود', chooseImage: 'ابتدا یک تصویر انتخاب کنید.', imageReady: 'برای تبدیل محلی آماده است.', converted: 'تبدیل شد',
+    passwordLength: 'طول رمز', developerText: 'متن برای Base64 و SHA-256', developerPlaceholder: 'متن را اینجا تایپ کنید', generatePassword: 'ساخت رمز', generateUuid: 'ساخت UUID', base64Encode: 'رمزگذاری Base64', base64Decode: 'رمزگشایی Base64', hash: 'هش SHA-256', encodeError: 'رمزگذاری این متن ممکن نبود.', decodeError: 'متن Base64 معتبر وارد کنید.',
+    sourceFiles: 'فایل‌های سورس را انتخاب کنید', countLines: 'شمارش خط‌ها', chooseFiles: 'یک یا چند فایل انتخاب کنید.', totalLines: 'کل خط‌ها', codeLines: 'خط کد', commentLines: 'خط کامنت', blankLines: 'خط خالی', file: 'فایل',
+    clipboardText: 'متن', clipboardPlaceholder: 'متن برای کپی را بنویسید', copyText: 'کپی متن', pasteText: 'چسباندن متن', copied: 'در کلیپ‌بورد کپی شد.', pasted: 'از کلیپ‌بورد چسبانده شد.', clipboardDenied: 'دسترسی کلیپ‌بورد توسط مرورگر رد شد.',
+    selectFiles: 'فایل‌ها را انتخاب کنید', fileName: 'نام فایل', inspectFiles: 'بررسی فایل‌ها', sanitize: 'امن‌سازی نام', safeName: 'نام امن', noFiles: 'یک یا چند فایل انتخاب کنید.', total: 'در مجموع',
+    jsonInput: 'ورودی JSON', jsonPlaceholder: 'JSON را paste کنید', validate: 'اعتبارسنجی', formatJson: 'قالب‌بندی', minify: 'فشرده‌سازی', jsonValid: 'JSON معتبر است', jsonInvalid: 'JSON نامعتبر است', object: 'شیء', array: 'آرایه', value: 'مقدار', keys: 'کلید', items: 'آیتم',
+    category: 'دسته‌بندی', from: 'از', to: 'به', amount: 'مقدار', convert: 'تبدیل', resultLabel: 'نتیجه', length: 'طول', mass: 'جرم', temperature: 'دما',
+  },
+};
+
+let activeLanguage = localStorage.getItem('my-tools-language') === 'fa' ? 'fa' : 'en';
+let activeTool = 'calendar';
+const t = key => copy[activeLanguage][key] || copy.en[key] || key;
 
 const tools = [
-  { id: 'calendar', label: 'Persian calendar', description: 'Convert dates and find the difference between two dates.' },
-  { id: 'text', label: 'Text toolkit', description: 'Clean, transform, analyze, and compare text.' },
-  { id: 'data', label: 'Data lab', description: 'Convert small CSV and JSON datasets without uploading them.' },
-  { id: 'image', label: 'Image studio', description: 'Resize and convert an image directly in your browser.' },
-  { id: 'developer', label: 'Developer tools', description: 'Generate passwords, UUIDs, hashes, and Base64 text.' },
-  { id: 'code', label: 'Code counter', description: 'Count lines in selected local source files.' },
-  { id: 'clipboard', label: 'Clipboard', description: 'Copy text and, where supported, paste from your clipboard.' },
-  { id: 'files', label: 'File helper', description: 'Inspect selected files and generate safe file names.' },
+  ['calendar', 'toolCalendar', 'calendarDesc'], ['text', 'toolText', 'textDesc'], ['data', 'toolData', 'dataDesc'], ['image', 'toolImage', 'imageDesc'], ['developer', 'toolDeveloper', 'developerDesc'], ['code', 'toolCode', 'codeDesc'], ['clipboard', 'toolClipboard', 'clipboardDesc'], ['files', 'toolFiles', 'filesDesc'], ['json', 'toolJson', 'jsonDesc'], ['unit', 'toolUnit', 'unitDesc'],
 ];
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[char]);
-}
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[char]); }
+function result(message, type = '') { return `<div class="result ${type}" aria-live="polite">${message}</div>`; }
+function download(name, content, type = 'text/plain;charset=utf-8') { const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); URL.revokeObjectURL(url); }
+function localNote() { return `<span class="privacy-note">${t('local')}</span>`; }
+function intro(title, description) { return `<div class="workspace-intro"><div><h3>${title}</h3><p>${description}</p></div>${localNote()}</div>`; }
 
-function result(message, type = '') {
-  return `<div class="result ${type}" aria-live="polite">${message}</div>`;
-}
+function g2j(gy, gm, gd) { const offsets = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]; let gy2 = gy + (gm > 2 ? 1 : 0); let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + offsets[gm - 1]; let jy = -1595 + (33 * Math.floor(days / 12053)); days %= 12053; jy += 4 * Math.floor(days / 1461); days %= 1461; if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; } return [jy, days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30), 1 + (days < 186 ? days % 31 : (days - 186) % 30)]; }
+function j2g(jy, jm, jd) { jy += 1595; let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : ((jm - 7) * 30) + 186); let gy = 400 * Math.floor(days / 146097); days %= 146097; if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; } gy += 4 * Math.floor(days / 1461); days %= 1461; if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; } let gd = days + 1; const leap = gy % 4 === 0 && (gy % 100 !== 0 || gy % 400 === 0); const months = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let gm = 0; while (gm < 12 && gd > months[gm]) { gd -= months[gm]; gm++; } return [gy, gm + 1, gd]; }
 
-function download(name, content, type = 'text/plain;charset=utf-8') {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
-}
+function calendarTemplate() { const today = new Date().toISOString().slice(0, 10); return `${intro(t('toolCalendar'), t('calendarDesc'))}<div class="split"><div><label>${t('gregorian')}<input id="gregorian-date" type="date" value="${today}"></label><div class="actions"><button class="button" id="convert-gregorian">${t('toJalali')}</button></div><div id="calendar-result">${result(t('chooseDate'))}</div></div><div><label>${t('jalali')}<input id="jalali-date" value="1405/01/01" inputmode="numeric"></label><div class="actions"><button class="button" id="convert-jalali">${t('toGregorian')}</button></div><div id="jalali-result"></div></div></div><hr><div class="form-grid"><label>${t('start')}<input id="date-start" type="date" value="${today}"></label><label>${t('end')}<input id="date-end" type="date" value="${today}"></label></div><div class="actions"><button class="button secondary" id="date-difference">${t('dateDifference')}</button></div><div id="difference-result"></div>`; }
+function mountCalendar() { document.querySelector('#convert-gregorian').addEventListener('click', () => { const input = document.querySelector('#gregorian-date').value; if (!input) return; const [y, m, d] = input.split('-').map(Number); const [jy, jm, jd] = g2j(y, m, d); document.querySelector('#calendar-result').innerHTML = result(`<strong>${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}</strong><br>${t('jalali')}`); }); document.querySelector('#convert-jalali').addEventListener('click', () => { const match = document.querySelector('#jalali-date').value.trim().match(/^(\d{3,4})[/-](\d{1,2})[/-](\d{1,2})$/); const target = document.querySelector('#jalali-result'); if (!match) { target.innerHTML = result(t('jalaliFormat'), 'error'); return; } const [y, m, d] = match.slice(1).map(Number); if (m < 1 || m > 12 || d < 1 || d > 31) { target.innerHTML = result(t('validJalali'), 'error'); return; } const [gy, gm, gd] = j2g(y, m, d); target.innerHTML = result(`<strong>${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}</strong><br>${t('gregorian')}`); }); document.querySelector('#date-difference').addEventListener('click', () => { const a = new Date(`${document.querySelector('#date-start').value}T00:00:00`); const b = new Date(`${document.querySelector('#date-end').value}T00:00:00`); const target = document.querySelector('#difference-result'); if (Number.isNaN(a) || Number.isNaN(b)) { target.innerHTML = result(t('chooseBoth'), 'error'); return; } target.innerHTML = result(`<strong>${Math.abs(Math.round((b - a) / 86400000)).toLocaleString()}</strong><br>${t('daysBetween')}`); }); }
 
-function g2j(gy, gm, gd) {
-  const offsets = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  let gy2 = gy + (gm > 2 ? 1 : 0);
-  let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + offsets[gm - 1];
-  let jy = -1595 + (33 * Math.floor(days / 12053));
-  days %= 12053;
-  jy += 4 * Math.floor(days / 1461);
-  days %= 1461;
-  if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
-  const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
-  const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
-  return [jy, jm, jd];
-}
+function textTemplate() { return `${intro(t('toolText'), t('textDesc'))}<div class="split"><div><label>${t('text')}<textarea id="text-input" placeholder="${t('textPlaceholder')}"></textarea></label><div class="actions"><button class="button" data-text-action="stats">${t('analyze')}</button><button class="button secondary" data-text-action="clean">${t('cleanSpaces')}</button><button class="button secondary" data-text-action="title">${t('titleCase')}</button><button class="button secondary" data-text-action="dedupe">${t('dedupe')}</button></div><div id="text-result"></div></div><div><label>${t('compareWith')}<textarea id="text-compare" placeholder="${t('comparePlaceholder')}"></textarea></label><div class="actions"><button class="button secondary" id="compare-text">${t('compare')}</button><button class="button secondary" id="download-text">${t('downloadText')}</button></div><div id="diff-result"></div></div></div>`; }
+function mountText() { const input = document.querySelector('#text-input'); const output = document.querySelector('#text-result'); document.querySelectorAll('[data-text-action]').forEach(button => button.addEventListener('click', () => { const action = button.dataset.textAction; const value = input.value; if (action === 'stats') { const words = (value.trim().match(/\S+/g) || []).length; const lines = value ? value.split(/\r?\n/).length : 0; const unique = new Set(value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).size; output.innerHTML = `<div class="stat-grid"><div class="stat"><strong>${value.length}</strong><span>${t('characters')}</span></div><div class="stat"><strong>${words}</strong><span>${t('words')}</span></div><div class="stat"><strong>${lines}</strong><span>${t('lines')}</span></div><div class="stat"><strong>${unique}</strong><span>${t('uniqueTerms')}</span></div></div>`; } if (action === 'clean') { input.value = value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim(); output.innerHTML = result(t('spacesRemoved'), 'success'); } if (action === 'title') { input.value = value.toLowerCase().replace(/\b\w/g, char => char.toUpperCase()); output.innerHTML = result(t('titleDone'), 'success'); } if (action === 'dedupe') { input.value = [...new Set(value.split(/\r?\n/).map(line => line.trim()).filter(Boolean))].join('\n'); output.innerHTML = result(t('dedupeDone'), 'success'); } })); document.querySelector('#compare-text').addEventListener('click', () => { const first = input.value.split(/\r?\n/); const second = document.querySelector('#text-compare').value.split(/\r?\n/); const max = Math.max(first.length, second.length); let html = ''; for (let i = 0; i < max; i++) { if (first[i] === second[i]) html += `<span class="diff-line">  ${escapeHtml(first[i] || '')}</span>`; else { if (first[i] !== undefined) html += `<span class="diff-line diff-del">− ${escapeHtml(first[i])}</span>`; if (second[i] !== undefined) html += `<span class="diff-line diff-add">+ ${escapeHtml(second[i])}</span>`; } } document.querySelector('#diff-result').innerHTML = result(`<pre>${html}</pre>`); }); document.querySelector('#download-text').addEventListener('click', () => download('text.txt', input.value)); }
 
-function j2g(jy, jm, jd) {
-  jy += 1595;
-  let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
-  let gy = 400 * Math.floor(days / 146097);
-  days %= 146097;
-  if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
-  gy += 4 * Math.floor(days / 1461);
-  days %= 1461;
-  if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
-  let gd = days + 1;
-  const leap = gy % 4 === 0 && (gy % 100 !== 0 || gy % 400 === 0);
-  const months = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  let gm = 0;
-  while (gm < 12 && gd > months[gm]) { gd -= months[gm]; gm++; }
-  return [gy, gm + 1, gd];
-}
-
-function calendarTemplate() {
-  const today = new Date().toISOString().slice(0, 10);
-  return `<div class="workspace-intro"><div><h3>Persian calendar</h3><p>Gregorian ↔ Jalali date conversion and date difference.</p></div><span class="privacy-note">Runs locally</span></div>
-    <div class="split">
-      <div><label>Gregorian date<input id="gregorian-date" type="date" value="${today}"></label><div class="actions"><button class="button" id="convert-gregorian">Convert to Jalali</button></div>${result('Choose a date to begin.', '')}<div id="calendar-result"></div></div>
-      <div><label>Jalali date (YYYY/MM/DD)<input id="jalali-date" value="1405/01/01" inputmode="numeric"></label><div class="actions"><button class="button" id="convert-jalali">Convert to Gregorian</button></div><div id="jalali-result"></div></div>
-    </div>
-    <hr>
-    <div class="form-grid"><label>Start date<input id="date-start" type="date" value="${today}"></label><label>End date<input id="date-end" type="date" value="${today}"></label></div><div class="actions"><button class="button secondary" id="date-difference">Calculate difference</button></div><div id="difference-result"></div>`;
-}
-
-function mountCalendar() {
-  document.querySelector('#convert-gregorian').addEventListener('click', () => {
-    const input = document.querySelector('#gregorian-date').value;
-    if (!input) return;
-    const [y, m, d] = input.split('-').map(Number);
-    const [jy, jm, jd] = g2j(y, m, d);
-    document.querySelector('#calendar-result').innerHTML = result(`<strong>${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}</strong><br>Jalali date`);
-  });
-  document.querySelector('#convert-jalali').addEventListener('click', () => {
-    const match = document.querySelector('#jalali-date').value.trim().match(/^(\d{3,4})[/-](\d{1,2})[/-](\d{1,2})$/);
-    const target = document.querySelector('#jalali-result');
-    if (!match) { target.innerHTML = result('Use YYYY/MM/DD.', 'error'); return; }
-    const [y, m, d] = match.slice(1).map(Number);
-    if (m < 1 || m > 12 || d < 1 || d > 31) { target.innerHTML = result('Enter a valid Jalali date.', 'error'); return; }
-    const [gy, gm, gd] = j2g(y, m, d);
-    target.innerHTML = result(`<strong>${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}</strong><br>Gregorian date`);
-  });
-  document.querySelector('#date-difference').addEventListener('click', () => {
-    const a = new Date(`${document.querySelector('#date-start').value}T00:00:00`);
-    const b = new Date(`${document.querySelector('#date-end').value}T00:00:00`);
-    const target = document.querySelector('#difference-result');
-    if (Number.isNaN(a) || Number.isNaN(b)) { target.innerHTML = result('Choose both dates.', 'error'); return; }
-    target.innerHTML = result(`<strong>${Math.abs(Math.round((b - a) / 86400000)).toLocaleString()} days</strong><br>between the selected dates`);
-  });
-}
-
-function textTemplate() {
-  return `<div class="workspace-intro"><div><h3>Text toolkit</h3><p>Work with text entirely in your browser.</p></div><span class="privacy-note">Runs locally</span></div>
-    <div class="split"><div><label>Text<textarea id="text-input" placeholder="Paste or type text here"></textarea></label><div class="actions"><button class="button" data-text-action="stats">Analyze</button><button class="button secondary" data-text-action="clean">Clean spaces</button><button class="button secondary" data-text-action="title">Title case</button><button class="button secondary" data-text-action="dedupe">Remove duplicate lines</button></div><div id="text-result"></div></div><div><label>Compare with<textarea id="text-compare" placeholder="Optional second text for a line-by-line diff"></textarea></label><div class="actions"><button class="button secondary" id="compare-text">Compare text</button><button class="button secondary" id="download-text">Download text</button></div><div id="diff-result"></div></div></div>`;
-}
-
-function mountText() {
-  const input = document.querySelector('#text-input');
-  const output = document.querySelector('#text-result');
-  document.querySelectorAll('[data-text-action]').forEach(button => button.addEventListener('click', () => {
-    const action = button.dataset.textAction;
-    const value = input.value;
-    if (action === 'stats') {
-      const words = (value.trim().match(/\S+/g) || []).length;
-      const lines = value ? value.split(/\r?\n/).length : 0;
-      const unique = new Set(value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).size;
-      output.innerHTML = `<div class="stat-grid"><div class="stat"><strong>${value.length}</strong><span>characters</span></div><div class="stat"><strong>${words}</strong><span>words</span></div><div class="stat"><strong>${lines}</strong><span>lines</span></div><div class="stat"><strong>${unique}</strong><span>unique terms</span></div></div>`;
-    }
-    if (action === 'clean') { input.value = value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim(); output.innerHTML = result('Extra spaces removed.', 'success'); }
-    if (action === 'title') { input.value = value.toLowerCase().replace(/\b\w/g, char => char.toUpperCase()); output.innerHTML = result('Converted to title case.', 'success'); }
-    if (action === 'dedupe') { input.value = [...new Set(value.split(/\r?\n/).map(line => line.trim()).filter(Boolean))].join('\n'); output.innerHTML = result('Duplicate non-empty lines removed.', 'success'); }
-  }));
-  document.querySelector('#compare-text').addEventListener('click', () => {
-    const first = input.value.split(/\r?\n/); const second = document.querySelector('#text-compare').value.split(/\r?\n/); const max = Math.max(first.length, second.length); let html = '';
-    for (let i = 0; i < max; i++) { if (first[i] === second[i]) html += `<span class="diff-line">  ${escapeHtml(first[i] || '')}</span>`; else { if (first[i] !== undefined) html += `<span class="diff-line diff-del">− ${escapeHtml(first[i])}</span>`; if (second[i] !== undefined) html += `<span class="diff-line diff-add">+ ${escapeHtml(second[i])}</span>`; } }
-    document.querySelector('#diff-result').innerHTML = result(`<pre>${html}</pre>`);
-  });
-  document.querySelector('#download-text').addEventListener('click', () => download('text.txt', input.value));
-}
-
-function dataTemplate() {
-  return `<div class="workspace-intro"><div><h3>Data lab</h3><p>Convert and inspect small CSV and JSON datasets.</p></div><span class="privacy-note">Runs locally</span></div>
-    <div class="form-grid wide-first"><label>CSV or JSON<input id="data-file" type="file" accept=".csv,.json,text/csv,application/json"></label><label>Data<textarea id="data-input" placeholder="Paste CSV or JSON here"></textarea></label></div><div class="actions"><button class="button" id="csv-to-json">CSV → JSON</button><button class="button secondary" id="json-to-csv">JSON → CSV</button><button class="button secondary" id="download-data">Download result</button></div><div id="data-result"></div>`;
-}
-
-function parseCsv(text) {
-  const rows = text.trim().split(/\r?\n/).map(line => line.split(',').map(cell => cell.trim()));
-  if (rows.length < 2 || !rows[0].length) throw new Error('CSV needs a header row and at least one data row.');
-  return rows.slice(1).map(row => Object.fromEntries(rows[0].map((header, index) => [header, row[index] ?? ''])));
-}
-
+function dataTemplate() { return `${intro(t('toolData'), t('dataDesc'))}<div class="form-grid wide-first"><label>${t('csvJson')}<input id="data-file" type="file" accept=".csv,.json,text/csv,application/json"></label><label>${t('data')}<textarea id="data-input" placeholder="${t('dataPlaceholder')}"></textarea></label></div><div class="actions"><button class="button" id="csv-to-json">${t('csvToJson')}</button><button class="button secondary" id="json-to-csv">${t('jsonToCsv')}</button><button class="button secondary" id="download-data">${t('downloadResult')}</button></div><div id="data-result"></div>`; }
+function parseCsv(text) { const rows = text.trim().split(/\r?\n/).map(line => line.split(',').map(cell => cell.trim())); if (rows.length < 2 || !rows[0].length) throw new Error(t('csvError')); return rows.slice(1).map(row => Object.fromEntries(rows[0].map((header, index) => [header, row[index] ?? '']))); }
 function csvValue(value) { const text = String(value ?? ''); return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text; }
-function toCsv(data) { if (!Array.isArray(data) || !data.every(row => row && typeof row === 'object' && !Array.isArray(row))) throw new Error('JSON must be an array of objects.'); const headers = [...new Set(data.flatMap(Object.keys))]; return [headers.join(','), ...data.map(row => headers.map(key => csvValue(row[key])).join(','))].join('\n'); }
+function toCsv(data) { if (!Array.isArray(data) || !data.every(row => row && typeof row === 'object' && !Array.isArray(row))) throw new Error(t('jsonArrayError')); const headers = [...new Set(data.flatMap(Object.keys))]; return [headers.join(','), ...data.map(row => headers.map(key => csvValue(row[key])).join(','))].join('\n'); }
+function mountData() { const input = document.querySelector('#data-input'); const output = document.querySelector('#data-result'); let latest = ''; document.querySelector('#data-file').addEventListener('change', event => { const file = event.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = () => { input.value = String(reader.result); output.innerHTML = result(`${escapeHtml(file.name)} ${t('dataLoaded')}`, 'success'); }; reader.readAsText(file); } }); document.querySelector('#csv-to-json').addEventListener('click', () => { try { latest = JSON.stringify(parseCsv(input.value), null, 2); output.innerHTML = result(`<pre>${escapeHtml(latest)}</pre>`); } catch (error) { output.innerHTML = result(escapeHtml(error.message), 'error'); } }); document.querySelector('#json-to-csv').addEventListener('click', () => { try { latest = toCsv(JSON.parse(input.value)); output.innerHTML = result(`<pre>${escapeHtml(latest)}</pre>`); } catch (error) { output.innerHTML = result(escapeHtml(error.message), 'error'); } }); document.querySelector('#download-data').addEventListener('click', () => { if (!latest) { output.innerHTML = result(t('dataFirst'), 'error'); return; } download(latest.trim().startsWith('[') ? 'data.json' : 'data.csv', latest, latest.trim().startsWith('[') ? 'application/json;charset=utf-8' : 'text/csv;charset=utf-8'); }); }
 
-function mountData() {
-  const input = document.querySelector('#data-input'); const output = document.querySelector('#data-result'); let latest = '';
-  document.querySelector('#data-file').addEventListener('change', event => { const file = event.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = () => { input.value = String(reader.result); output.innerHTML = result(`${escapeHtml(file.name)} loaded locally.`, 'success'); }; reader.readAsText(file); } });
-  document.querySelector('#csv-to-json').addEventListener('click', () => { try { latest = JSON.stringify(parseCsv(input.value), null, 2); output.innerHTML = result(`<pre>${escapeHtml(latest)}</pre>`); } catch (error) { output.innerHTML = result(escapeHtml(error.message), 'error'); } });
-  document.querySelector('#json-to-csv').addEventListener('click', () => { try { latest = toCsv(JSON.parse(input.value)); output.innerHTML = result(`<pre>${escapeHtml(latest)}</pre>`); } catch (error) { output.innerHTML = result(escapeHtml(error.message), 'error'); } });
-  document.querySelector('#download-data').addEventListener('click', () => { if (!latest) { output.innerHTML = result('Convert data first.', 'error'); return; } download(latest.trim().startsWith('[') ? 'data.json' : 'data.csv', latest, latest.trim().startsWith('[') ? 'application/json;charset=utf-8' : 'text/csv;charset=utf-8'); });
-}
+function imageTemplate() { return `${intro(t('toolImage'), t('imageDesc'))}<div class="form-grid"><label>${t('image')}<input id="image-file" type="file" accept="image/*"></label><label>${t('format')}<select id="image-format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label><label>${t('maxWidth')}<input id="image-width" type="number" min="1" placeholder="${t('originalWidth')}"></label><label>${t('quality')}<input id="image-quality" type="number" min="0.1" max="1" step="0.1" value="0.9"></label></div><div class="actions"><button class="button" id="convert-image">${t('convertDownload')}</button></div><div id="image-result"></div><img id="image-preview" class="image-preview" alt="${t('image')}" hidden>`; }
+function mountImage() { const fileInput = document.querySelector('#image-file'); const preview = document.querySelector('#image-preview'); const output = document.querySelector('#image-result'); let file; fileInput.addEventListener('change', event => { file = event.target.files[0]; if (!file) return; preview.src = URL.createObjectURL(file); preview.hidden = false; output.innerHTML = result(`${escapeHtml(file.name)} ${t('imageReady')}`, 'success'); }); document.querySelector('#convert-image').addEventListener('click', () => { if (!file) { output.innerHTML = result(t('chooseImage'), 'error'); return; } const image = new Image(); image.onload = () => { const maxWidth = Number(document.querySelector('#image-width').value); const ratio = maxWidth && image.width > maxWidth ? maxWidth / image.width : 1; const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * ratio); canvas.height = Math.round(image.height * ratio); canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); const format = document.querySelector('#image-format').value; canvas.toBlob(blob => { const extension = format.split('/')[1].replace('jpeg', 'jpg'); download(`converted-image.${extension}`, blob, format); output.innerHTML = result(`${t('converted')} ${image.width}×${image.height} → ${canvas.width}×${canvas.height}.`, 'success'); }, format, Number(document.querySelector('#image-quality').value)); }; image.src = URL.createObjectURL(file); }); }
 
-function imageTemplate() {
-  return `<div class="workspace-intro"><div><h3>Image studio</h3><p>Resize or convert an image using your browser's canvas.</p></div><span class="privacy-note">Runs locally</span></div>
-    <div class="form-grid"><label>Image<input id="image-file" type="file" accept="image/*"></label><label>Format<select id="image-format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label><label>Maximum width (px)<input id="image-width" type="number" min="1" placeholder="Original width"></label><label>JPEG/WebP quality<input id="image-quality" type="number" min="0.1" max="1" step="0.1" value="0.9"></label></div><div class="actions"><button class="button" id="convert-image">Convert and download</button></div><div id="image-result"></div><img id="image-preview" class="image-preview" alt="Selected image preview" hidden>`;
-}
+function developerTemplate() { return `${intro(t('toolDeveloper'), t('developerDesc'))}<div class="form-grid"><label>${t('passwordLength')}<input id="password-length" type="number" min="8" max="128" value="18"></label><label>${t('developerText')}<textarea id="developer-text" placeholder="${t('developerPlaceholder')}"></textarea></label></div><div class="actions"><button class="button" id="generate-password">${t('generatePassword')}</button><button class="button secondary" id="generate-uuid">${t('generateUuid')}</button><button class="button secondary" id="base64-encode">${t('base64Encode')}</button><button class="button secondary" id="base64-decode">${t('base64Decode')}</button><button class="button secondary" id="hash-text">${t('hash')}</button></div><div id="developer-result"></div>`; }
+function mountDeveloper() { const output = document.querySelector('#developer-result'); const text = () => document.querySelector('#developer-text').value; document.querySelector('#generate-password').addEventListener('click', () => { const length = Math.min(128, Math.max(8, Number(document.querySelector('#password-length').value) || 18)); const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*+-_'; const bytes = new Uint32Array(length); crypto.getRandomValues(bytes); output.innerHTML = result(`<pre>${[...bytes].map(number => chars[number % chars.length]).join('')}</pre>`, 'success'); }); document.querySelector('#generate-uuid').addEventListener('click', () => { output.innerHTML = result(`<pre>${crypto.randomUUID()}</pre>`, 'success'); }); document.querySelector('#base64-encode').addEventListener('click', () => { try { output.innerHTML = result(`<pre>${btoa(unescape(encodeURIComponent(text())))}</pre>`); } catch { output.innerHTML = result(t('encodeError'), 'error'); } }); document.querySelector('#base64-decode').addEventListener('click', () => { try { output.innerHTML = result(`<pre>${escapeHtml(decodeURIComponent(escape(atob(text()))))}</pre>`); } catch { output.innerHTML = result(t('decodeError'), 'error'); } }); document.querySelector('#hash-text').addEventListener('click', async () => { const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text())); const hash = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join(''); output.innerHTML = result(`<pre>${hash}</pre>`); }); }
 
-function mountImage() {
-  const fileInput = document.querySelector('#image-file'); const preview = document.querySelector('#image-preview'); const output = document.querySelector('#image-result'); let file;
-  fileInput.addEventListener('change', event => { file = event.target.files[0]; if (!file) return; preview.src = URL.createObjectURL(file); preview.hidden = false; output.innerHTML = result(`${escapeHtml(file.name)} ready for local conversion.`, 'success'); });
-  document.querySelector('#convert-image').addEventListener('click', () => { if (!file) { output.innerHTML = result('Choose an image first.', 'error'); return; } const image = new Image(); image.onload = () => { const maxWidth = Number(document.querySelector('#image-width').value); const ratio = maxWidth && image.width > maxWidth ? maxWidth / image.width : 1; const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * ratio); canvas.height = Math.round(image.height * ratio); canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); const format = document.querySelector('#image-format').value; canvas.toBlob(blob => { const extension = format.split('/')[1].replace('jpeg', 'jpg'); download(`converted-image.${extension}`, blob, format); output.innerHTML = result(`Converted ${image.width}×${image.height} to ${canvas.width}×${canvas.height}.`, 'success'); }, format, Number(document.querySelector('#image-quality').value)); }; image.src = URL.createObjectURL(file); });
-}
+function codeTemplate() { return `${intro(t('toolCode'), t('codeDesc'))}<label>${t('sourceFiles')}<input id="code-files" type="file" multiple accept=".py,.js,.ts,.tsx,.jsx,.html,.css,.json,.md,.txt"></label><div class="actions"><button class="button" id="count-code">${t('countLines')}</button></div><div id="code-result"></div>`; }
+function mountCode() { document.querySelector('#count-code').addEventListener('click', async () => { const files = [...document.querySelector('#code-files').files]; const output = document.querySelector('#code-result'); if (!files.length) { output.innerHTML = result(t('chooseFiles'), 'error'); return; } const totals = { lines: 0, blank: 0, comment: 0, code: 0 }; const rows = []; for (const file of files) { const lines = (await file.text()).split(/\r?\n/); const stats = { lines: lines.length, blank: 0, comment: 0, code: 0 }; lines.forEach(line => { const value = line.trim(); if (!value) stats.blank++; else if (/^(#|\/\/|\/\*|\*|<!--)/.test(value)) stats.comment++; else stats.code++; }); Object.keys(totals).forEach(key => totals[key] += stats[key]); rows.push(`<tr><td>${escapeHtml(file.name)}</td><td>${stats.lines}</td><td>${stats.code}</td></tr>`); } output.innerHTML = `<div class="stat-grid"><div class="stat"><strong>${totals.lines}</strong><span>${t('totalLines')}</span></div><div class="stat"><strong>${totals.code}</strong><span>${t('codeLines')}</span></div><div class="stat"><strong>${totals.comment}</strong><span>${t('commentLines')}</span></div><div class="stat"><strong>${totals.blank}</strong><span>${t('blankLines')}</span></div></div><div class="result"><table><thead><tr><th>${t('file')}</th><th>${t('lines')}</th><th>${t('codeLines')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }); }
 
-function developerTemplate() {
-  return `<div class="workspace-intro"><div><h3>Developer tools</h3><p>Generate safe local values and transform text.</p></div><span class="privacy-note">Runs locally</span></div>
-    <div class="form-grid"><label>Password length<input id="password-length" type="number" min="8" max="128" value="18"></label><label>Text for Base64 and SHA-256<textarea id="developer-text" placeholder="Type text here"></textarea></label></div><div class="actions"><button class="button" id="generate-password">Generate password</button><button class="button secondary" id="generate-uuid">Generate UUID</button><button class="button secondary" id="base64-encode">Base64 encode</button><button class="button secondary" id="base64-decode">Base64 decode</button><button class="button secondary" id="hash-text">SHA-256 hash</button></div><div id="developer-result"></div>`;
-}
+function clipboardTemplate() { return `${intro(t('toolClipboard'), t('clipboardDesc'))}<label>${t('clipboardText')}<textarea id="clipboard-text" placeholder="${t('clipboardPlaceholder')}"></textarea></label><div class="actions"><button class="button" id="copy-clipboard">${t('copyText')}</button><button class="button secondary" id="paste-clipboard">${t('pasteText')}</button></div><div id="clipboard-result"></div>`; }
+function mountClipboard() { const text = document.querySelector('#clipboard-text'); const output = document.querySelector('#clipboard-result'); document.querySelector('#copy-clipboard').addEventListener('click', async () => { try { await navigator.clipboard.writeText(text.value); output.innerHTML = result(t('copied'), 'success'); } catch { output.innerHTML = result(t('clipboardDenied'), 'error'); } }); document.querySelector('#paste-clipboard').addEventListener('click', async () => { try { text.value = await navigator.clipboard.readText(); output.innerHTML = result(t('pasted'), 'success'); } catch { output.innerHTML = result(t('clipboardDenied'), 'error'); } }); }
 
-function mountDeveloper() {
-  const output = document.querySelector('#developer-result'); const text = () => document.querySelector('#developer-text').value;
-  document.querySelector('#generate-password').addEventListener('click', () => { const length = Math.min(128, Math.max(8, Number(document.querySelector('#password-length').value) || 18)); const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*+-_'; const bytes = new Uint32Array(length); crypto.getRandomValues(bytes); output.innerHTML = result(`<pre>${[...bytes].map(number => chars[number % chars.length]).join('')}</pre>`, 'success'); });
-  document.querySelector('#generate-uuid').addEventListener('click', () => { output.innerHTML = result(`<pre>${crypto.randomUUID()}</pre>`, 'success'); });
-  document.querySelector('#base64-encode').addEventListener('click', () => { try { output.innerHTML = result(`<pre>${btoa(unescape(encodeURIComponent(text())))}</pre>`); } catch { output.innerHTML = result('Could not encode this text.', 'error'); } });
-  document.querySelector('#base64-decode').addEventListener('click', () => { try { output.innerHTML = result(`<pre>${escapeHtml(decodeURIComponent(escape(atob(text()))))}</pre>`); } catch { output.innerHTML = result('Enter valid Base64 text.', 'error'); } });
-  document.querySelector('#hash-text').addEventListener('click', async () => { const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text())); const hash = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join(''); output.innerHTML = result(`<pre>${hash}</pre>`); });
-}
+function filesTemplate() { return `${intro(t('toolFiles'), t('filesDesc'))}<div class="form-grid"><label>${t('selectFiles')}<input id="helper-files" type="file" multiple></label><label>${t('fileName')}<input id="safe-name" placeholder="My file: final?.txt"></label></div><div class="actions"><button class="button" id="inspect-files">${t('inspectFiles')}</button><button class="button secondary" id="sanitize-name">${t('sanitize')}</button></div><div id="file-result"></div>`; }
+function mountFiles() { const output = document.querySelector('#file-result'); document.querySelector('#inspect-files').addEventListener('click', () => { const files = [...document.querySelector('#helper-files').files]; if (!files.length) { output.innerHTML = result(t('noFiles'), 'error'); return; } const size = files.reduce((total, file) => total + file.size, 0); output.innerHTML = result(`<strong>${files.length} ${t('file')}</strong><br>${(size / 1024).toFixed(1)} KB ${t('total')}<br>${files.map(file => escapeHtml(file.name)).join('<br>')}`); }); document.querySelector('#sanitize-name').addEventListener('click', () => { const input = document.querySelector('#safe-name'); input.value = input.value.replace(/[<>:"/\\|?*\x00-\x1F]/g, '-').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, ''); output.innerHTML = result(`${t('safeName')}: <strong>${escapeHtml(input.value || 'untitled')}</strong>`, 'success'); }); }
 
-function codeTemplate() {
-  return `<div class="workspace-intro"><div><h3>Code counter</h3><p>Count total, blank, comment, and code lines in local files.</p></div><span class="privacy-note">Runs locally</span></div><label>Select source files<input id="code-files" type="file" multiple accept=".py,.js,.ts,.tsx,.jsx,.html,.css,.json,.md,.txt"></label><div class="actions"><button class="button" id="count-code">Count lines</button></div><div id="code-result"></div>`;
-}
+function jsonTemplate() { return `${intro(t('toolJson'), t('jsonDesc'))}<label>${t('jsonInput')}<textarea id="json-input" placeholder="${t('jsonPlaceholder')}"></textarea></label><div class="actions"><button class="button" id="validate-json">${t('validate')}</button><button class="button secondary" id="format-json">${t('formatJson')}</button><button class="button secondary" id="minify-json">${t('minify')}</button><button class="button secondary" id="download-json">${t('downloadResult')}</button></div><div id="json-result"></div>`; }
+function mountJson() { const input = document.querySelector('#json-input'); const output = document.querySelector('#json-result'); let latest = ''; const parse = () => JSON.parse(input.value); const show = (formatted, label) => { latest = formatted; output.innerHTML = result(`<strong>${label}</strong><pre>${escapeHtml(formatted)}</pre>`, 'success'); }; document.querySelector('#validate-json').addEventListener('click', () => { try { const value = parse(); const type = Array.isArray(value) ? t('array') : value && typeof value === 'object' ? t('object') : t('value'); const size = Array.isArray(value) ? value.length : value && typeof value === 'object' ? Object.keys(value).length : 1; const label = Array.isArray(value) ? t('items') : value && typeof value === 'object' ? t('keys') : ''; show(JSON.stringify(value, null, 2), `${t('jsonValid')} — ${size} ${label} (${type})`); } catch (error) { output.innerHTML = result(`${t('jsonInvalid')}: ${escapeHtml(error.message)}`, 'error'); } }); document.querySelector('#format-json').addEventListener('click', () => { try { const formatted = JSON.stringify(parse(), null, 2); input.value = formatted; show(formatted, t('jsonValid')); } catch (error) { output.innerHTML = result(`${t('jsonInvalid')}: ${escapeHtml(error.message)}`, 'error'); } }); document.querySelector('#minify-json').addEventListener('click', () => { try { const minified = JSON.stringify(parse()); input.value = minified; show(minified, t('jsonValid')); } catch (error) { output.innerHTML = result(`${t('jsonInvalid')}: ${escapeHtml(error.message)}`, 'error'); } }); document.querySelector('#download-json').addEventListener('click', () => { if (!latest) { output.innerHTML = result(t('dataFirst'), 'error'); return; } download('data.json', latest, 'application/json;charset=utf-8'); }); }
 
-function mountCode() {
-  document.querySelector('#count-code').addEventListener('click', async () => { const files = [...document.querySelector('#code-files').files]; const output = document.querySelector('#code-result'); if (!files.length) { output.innerHTML = result('Select one or more files.', 'error'); return; } let totals = { lines: 0, blank: 0, comment: 0, code: 0 }; const rows = []; for (const file of files) { const lines = (await file.text()).split(/\r?\n/); const stats = { lines: lines.length, blank: 0, comment: 0, code: 0 }; lines.forEach(line => { const value = line.trim(); if (!value) stats.blank++; else if (/^(#|\/\/|\/\*|\*|<!--)/.test(value)) stats.comment++; else stats.code++; }); Object.keys(totals).forEach(key => totals[key] += stats[key]); rows.push(`<tr><td>${escapeHtml(file.name)}</td><td>${stats.lines}</td><td>${stats.code}</td></tr>`); } output.innerHTML = `<div class="stat-grid"><div class="stat"><strong>${totals.lines}</strong><span>total lines</span></div><div class="stat"><strong>${totals.code}</strong><span>code lines</span></div><div class="stat"><strong>${totals.comment}</strong><span>comment lines</span></div><div class="stat"><strong>${totals.blank}</strong><span>blank lines</span></div></div><div class="result"><table><thead><tr><th>File</th><th>Lines</th><th>Code</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; });
-}
+const unitGroups = { length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, ft: 0.3048, in: 0.0254 }, mass: { kg: 1, g: 0.001, lb: 0.45359237, oz: 0.028349523125 } };
+function unitTemplate() { return `${intro(t('toolUnit'), t('unitDesc'))}<div class="form-grid"><label>${t('category')}<select id="unit-category"><option value="length">${t('length')}</option><option value="mass">${t('mass')}</option><option value="temperature">${t('temperature')}</option></select></label><label>${t('amount')}<input id="unit-amount" type="number" step="any" value="1"></label><label>${t('from')}<select id="unit-from"></select></label><label>${t('to')}<select id="unit-to"></select></label></div><div class="actions"><button class="button" id="convert-unit">${t('convert')}</button></div><div id="unit-result"></div>`; }
+function mountUnit() { const category = document.querySelector('#unit-category'); const from = document.querySelector('#unit-from'); const to = document.querySelector('#unit-to'); const output = document.querySelector('#unit-result'); const populate = () => { const units = category.value === 'temperature' ? ['C', 'F', 'K'] : Object.keys(unitGroups[category.value]); from.innerHTML = units.map(unit => `<option value="${unit}">${unit}</option>`).join(''); to.innerHTML = units.map(unit => `<option value="${unit}">${unit}</option>`).join(''); to.selectedIndex = Math.min(1, units.length - 1); }; category.addEventListener('change', populate); populate(); document.querySelector('#convert-unit').addEventListener('click', () => { const value = Number(document.querySelector('#unit-amount').value); if (!Number.isFinite(value)) { output.innerHTML = result(t('amount'), 'error'); return; } let converted; if (category.value === 'temperature') { const celsius = from.value === 'C' ? value : from.value === 'F' ? (value - 32) * 5 / 9 : value - 273.15; converted = to.value === 'C' ? celsius : to.value === 'F' ? celsius * 9 / 5 + 32 : celsius + 273.15; } else { converted = value * unitGroups[category.value][from.value] / unitGroups[category.value][to.value]; } output.innerHTML = result(`<strong>${t('resultLabel')}: ${converted.toLocaleString(undefined, { maximumFractionDigits: 8 })} ${to.value}</strong>`, 'success'); }); }
 
-function clipboardTemplate() {
-  return `<div class="workspace-intro"><div><h3>Clipboard</h3><p>Copy prepared text or request a paste from the browser clipboard.</p></div><span class="privacy-note">Runs locally</span></div><label>Text<textarea id="clipboard-text" placeholder="Write text to copy"></textarea></label><div class="actions"><button class="button" id="copy-clipboard">Copy text</button><button class="button secondary" id="paste-clipboard">Paste text</button></div><div id="clipboard-result"></div>`;
-}
+const mounts = { calendar: mountCalendar, text: mountText, data: mountData, image: mountImage, developer: mountDeveloper, code: mountCode, clipboard: mountClipboard, files: mountFiles, json: mountJson, unit: mountUnit };
+const templates = { calendar: calendarTemplate, text: textTemplate, data: dataTemplate, image: imageTemplate, developer: developerTemplate, code: codeTemplate, clipboard: clipboardTemplate, files: filesTemplate, json: jsonTemplate, unit: unitTemplate };
 
-function mountClipboard() {
-  const text = document.querySelector('#clipboard-text'); const output = document.querySelector('#clipboard-result');
-  document.querySelector('#copy-clipboard').addEventListener('click', async () => { try { await navigator.clipboard.writeText(text.value); output.innerHTML = result('Copied to your clipboard.', 'success'); } catch { output.innerHTML = result('Clipboard access was denied by the browser.', 'error'); } });
-  document.querySelector('#paste-clipboard').addEventListener('click', async () => { try { text.value = await navigator.clipboard.readText(); output.innerHTML = result('Pasted from your clipboard.', 'success'); } catch { output.innerHTML = result('Clipboard access was denied by the browser.', 'error'); } });
-}
+function translateStatic() { document.documentElement.lang = activeLanguage; document.documentElement.dir = activeLanguage === 'fa' ? 'rtl' : 'ltr'; document.title = t('pageTitle'); document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); }); document.querySelectorAll('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAria)); }); languageToggle.textContent = t('langButton'); languageToggle.setAttribute('aria-label', t('langButton')); }
+function renderTabs() { tabs.innerHTML = ''; tools.forEach(([id, label]) => { const button = document.createElement('button'); button.className = 'tool-tab'; button.type = 'button'; button.dataset.tool = id; button.role = 'tab'; button.setAttribute('aria-selected', String(id === activeTool)); button.textContent = t(label); button.addEventListener('click', () => selectTool(id)); tabs.append(button); }); document.querySelector('#tool-summary').textContent = t('toolCount'); }
+function selectTool(id) { activeTool = id; document.querySelectorAll('.tool-tab').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tool === id))); panel.innerHTML = templates[id](); mounts[id](); }
+function setLanguage(language) { activeLanguage = language; localStorage.setItem('my-tools-language', language); translateStatic(); renderTabs(); selectTool(activeTool); }
 
-function filesTemplate() {
-  return `<div class="workspace-intro"><div><h3>File helper</h3><p>Inspect selected local files and create safe file names.</p></div><span class="privacy-note">Runs locally</span></div><div class="form-grid"><label>Select files<input id="helper-files" type="file" multiple></label><label>File name<input id="safe-name" placeholder="My file: final?.txt"></label></div><div class="actions"><button class="button" id="inspect-files">Inspect files</button><button class="button secondary" id="sanitize-name">Sanitize name</button></div><div id="file-result"></div>`;
-}
-
-function mountFiles() {
-  const output = document.querySelector('#file-result');
-  document.querySelector('#inspect-files').addEventListener('click', () => { const files = [...document.querySelector('#helper-files').files]; if (!files.length) { output.innerHTML = result('Select one or more files.', 'error'); return; } const size = files.reduce((total, file) => total + file.size, 0); output.innerHTML = result(`<strong>${files.length} file${files.length === 1 ? '' : 's'}</strong><br>${(size / 1024).toFixed(1)} KB total<br>${files.map(file => escapeHtml(file.name)).join('<br>')}`); });
-  document.querySelector('#sanitize-name').addEventListener('click', () => { const input = document.querySelector('#safe-name'); input.value = input.value.replace(/[<>:"/\\|?*\x00-\x1F]/g, '-').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, ''); output.innerHTML = result(`Safe name: <strong>${escapeHtml(input.value || 'untitled')}</strong>`, 'success'); });
-}
-
-const mounts = { calendar: mountCalendar, text: mountText, data: mountData, image: mountImage, developer: mountDeveloper, code: mountCode, clipboard: mountClipboard, files: mountFiles };
-const templates = { calendar: calendarTemplate, text: textTemplate, data: dataTemplate, image: imageTemplate, developer: developerTemplate, code: codeTemplate, clipboard: clipboardTemplate, files: filesTemplate };
-
-function selectTool(id) {
-  const tool = tools.find(item => item.id === id) || tools[0];
-  document.querySelectorAll('.tool-tab').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tool === tool.id)));
-  panel.innerHTML = templates[tool.id]();
-  mounts[tool.id]();
-}
-
-tools.forEach((tool, index) => {
-  const button = document.createElement('button');
-  button.className = 'tool-tab'; button.type = 'button'; button.dataset.tool = tool.id; button.role = 'tab'; button.setAttribute('aria-selected', String(index === 0)); button.textContent = tool.label; button.addEventListener('click', () => selectTool(tool.id)); tabs.append(button);
-});
-selectTool('calendar');
+languageToggle.addEventListener('click', () => setLanguage(activeLanguage === 'en' ? 'fa' : 'en'));
+translateStatic(); renderTabs(); selectTool(activeTool);

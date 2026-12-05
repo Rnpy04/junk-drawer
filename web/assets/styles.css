@@ -25,6 +25,8 @@ button { cursor: pointer; }
 .site-header nav { display: flex; align-items: center; gap: 18px; }
 .site-header nav a { color: var(--muted); font-size: .9rem; font-weight: 700; text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
+.language-toggle { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 6px 9px; font-size: .82rem; font-weight: 750; }
+.language-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .brand { color: var(--ink); font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
 .brand span { color: var(--accent); }
 .source-link { font-size: .9rem; font-weight: 700; text-decoration: none; }

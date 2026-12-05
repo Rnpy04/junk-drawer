@@ -7,7 +7,8 @@ experimental prototypes, coursework, and private account-bound code.
 
 The GitHub Pages app in `web/` runs locally in the browser: Persian Calendar,
 Text Toolkit, Data Lab, Image Studio, Developer Tools, Code Counter,
-Clipboard, and File Helper.
+Clipboard, File Helper, JSON Studio, and Unit Converter. The interface can be
+switched between English and Persian, with RTL layout for Persian.
 
 ## Curated command-line tools
 

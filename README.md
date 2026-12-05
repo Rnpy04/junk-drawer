@@ -17,6 +17,9 @@ text and files locally. Local Python tools are included for tasks that need
 filesystem access, native packages, or more control than a browser can safely
 provide.
 
+The web interface supports English and Persian (RTL); use the language button
+in the header to switch at any time. Your preference stays in your browser.
+
 ## What you can use today
 
 | In the web app | In the Python collection |
@@ -25,7 +28,7 @@ provide.
 | Text cleanup, analysis, and comparison | Document, PDF, image, and archive utilities |
 | CSV/JSON conversion and local download | Code, data, network, and mock-server tools |
 | Image resize and format conversion | FFmpeg-based media compression and merge |
-| Passwords, UUIDs, Base64, and SHA-256 | Offline developer and Jalali-calendar utilities |
+| Passwords, UUIDs, Base64, SHA-256, JSON, and units | Offline developer and Jalali-calendar utilities |
 | Code counter, clipboard, and file helper | Reusable Python helper libraries |
 
 ## Quick start

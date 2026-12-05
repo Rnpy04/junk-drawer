@@ -11,45 +11,46 @@
     <header class="site-header">
       <a class="brand" href="#top" aria-label="My Tools home">my<span>tools</span></a>
       <nav aria-label="Primary navigation">
-        <a href="#tools-heading">Web tools</a>
-        <a href="#source-heading">Python tools</a>
-        <a class="source-link" href="https://github.com/Rnpy04/my_tools" rel="noreferrer">View source</a>
+        <a href="#tools-heading" data-i18n="navWeb">Web tools</a>
+        <a href="#source-heading" data-i18n="navPython">Python tools</a>
+        <a class="source-link" href="https://github.com/Rnpy04/my_tools" rel="noreferrer" data-i18n="navSource">View source</a>
+        <button id="language-toggle" class="language-toggle" type="button" aria-label="فارسی">فارسی</button>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
-        <p class="eyebrow">PRIVATE BY DEFAULT</p>
-        <h1>Useful tools. No uploads.</h1>
-        <p class="hero-copy">A focused collection of browser-based utilities for everyday work. Your text and files stay in your browser.</p>
+        <p class="eyebrow" data-i18n="eyebrow">PRIVATE BY DEFAULT</p>
+        <h1 data-i18n="heroTitle">Useful tools. No uploads.</h1>
+        <p class="hero-copy" data-i18n="heroCopy">A focused collection of browser-based utilities for everyday work. Your text and files stay in your browser.</p>
         <div class="hero-points" aria-label="Site principles">
-          <span>Runs locally</span><span>No account</span><span>Open source</span>
+          <span data-i18n="local">Runs locally</span><span data-i18n="account">No account</span><span data-i18n="open">Open source</span>
         </div>
         <div class="hero-actions">
-          <a class="button" href="#tools-heading">Explore web tools</a>
-          <a class="button secondary" href="https://github.com/Rnpy04/my_tools" rel="noreferrer">Browse the code</a>
+          <a class="button" href="#tools-heading" data-i18n="explore">Explore web tools</a>
+          <a class="button secondary" href="https://github.com/Rnpy04/my_tools" rel="noreferrer" data-i18n="browse">Browse the code</a>
         </div>
       </section>
 
       <section class="trust" aria-labelledby="trust-heading">
         <div>
-          <p class="eyebrow">BUILT FOR EVERYDAY WORK</p>
-          <h2 id="trust-heading">Simple by design. Clear about limits.</h2>
+          <p class="eyebrow" data-i18n="trustEyebrow">BUILT FOR EVERYDAY WORK</p>
+          <h2 id="trust-heading" data-i18n="trustTitle">Simple by design. Clear about limits.</h2>
         </div>
         <div class="trust-grid">
-          <article><strong>Local-first</strong><p>Browser tools process your data on your device, not on a remote service.</p></article>
-          <article><strong>Open source</strong><p>Inspect the implementation, suggest improvements, or adapt a tool to your workflow.</p></article>
-          <article><strong>Safe boundaries</strong><p>Tools that need native or filesystem access remain source tools instead of pretending to run in a browser.</p></article>
+          <article><strong data-i18n="trustOne">Local-first</strong><p data-i18n="trustOneText">Browser tools process your data on your device, not on a remote service.</p></article>
+          <article><strong data-i18n="trustTwo">Open source</strong><p data-i18n="trustTwoText">Inspect the implementation, suggest improvements, or adapt a tool to your workflow.</p></article>
+          <article><strong data-i18n="trustThree">Safe boundaries</strong><p data-i18n="trustThreeText">Tools that need native or filesystem access remain source tools instead of pretending to run in a browser.</p></article>
         </div>
       </section>
 
       <section class="tool-catalog" aria-labelledby="tools-heading">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">WEB TOOLS</p>
-            <h2 id="tools-heading">Choose a workspace</h2>
+            <p class="eyebrow" data-i18n="webEyebrow">WEB TOOLS</p>
+            <h2 id="tools-heading" data-i18n="choose">Choose a workspace</h2>
           </div>
-          <p id="tool-summary" class="muted" aria-live="polite">8 browser tools available</p>
+          <p id="tool-summary" class="muted" aria-live="polite">10 browser tools available</p>
         </div>
         <div id="tool-tabs" class="tool-tabs" role="tablist" aria-label="Available tools"></div>
         <section id="tool-panel" class="tool-panel" aria-live="polite"></section>
@@ -58,10 +59,10 @@
       <section class="source-tools" aria-labelledby="source-heading">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">PYTHON TOOLS</p>
-            <h2 id="source-heading">For local machine workflows</h2>
+            <p class="eyebrow" data-i18n="pythonEyebrow">PYTHON TOOLS</p>
+            <h2 id="source-heading" data-i18n="pythonTitle">For local machine workflows</h2>
           </div>
-          <p class="muted">Available as source code, not run by this website.</p>
+          <p class="muted" data-i18n="pythonText">Available as source code, not run by this website.</p>
         </div>
         <div class="source-grid">
           <article><h3>Backup Tool</h3><p>Versioned ZIP backups, verification, and restore.</p></article>
@@ -75,7 +76,7 @@
     </main>
 
     <footer>
-      <p>Built for local-first workflows. Review the <a href="https://github.com/Rnpy04/my_tools/blob/main/LICENSE">MIT License</a>, <a href="https://github.com/Rnpy04/my_tools/blob/main/SECURITY.md">security policy</a>, and source before using file-changing tools.</p>
+      <p data-i18n="footer">Built for local-first workflows. Review the MIT License, security policy, and source before using file-changing tools.</p>
     </footer>
     <script src="assets/app.js"></script>
   </body>

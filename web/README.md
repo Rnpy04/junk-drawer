@@ -14,6 +14,13 @@ locally without uploading them to a server.
 - Code Counter
 - Clipboard Helper
 - File Helper
+- JSON Studio for validation, formatting, minification, and local download
+- Unit Converter for common length, mass, and temperature conversions
+
+## Languages
+
+Use the language button in the page header to switch the interface between
+English and Persian. The selection is saved locally in the browser.
 
 ## Local development
 
