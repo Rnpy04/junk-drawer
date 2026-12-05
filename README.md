@@ -3,11 +3,11 @@
 > Privacy-first browser and Python utilities for text, data, files, calendars,
 > images, and developer workflows.
 
-[![GitHub Pages](https://img.shields.io/badge/Web%20app-GitHub%20Pages-1455d9?logo=githubpages&logoColor=white)](https://rnpy04.github.io/my_tools/)
+[![GitHub Pages](https://img.shields.io/badge/Web%20app-GitHub%20Pages-1455d9?logo=githubpages&logoColor=white)](https://rnpy04.github.io/junk-drawer/)
 [![License](https://img.shields.io/badge/License-MIT-0b7a5f)](LICENSE)
 [![Privacy](https://img.shields.io/badge/Privacy-local--first-047857)](web/README.md)
 
-**[Open the web app](https://rnpy04.github.io/my_tools/)** ·
+**[Open the web app](https://rnpy04.github.io/junk-drawer/)** ·
 **[Browse the catalog](docs/TOOL-CATALOG.md)** ·
 **[Read the setup guide](docs/GETTING-STARTED.md)**
 
@@ -35,7 +35,7 @@ in the header to switch at any time. Your preference stays in your browser.
 
 ### Web app
 
-Open the [GitHub Pages app](https://rnpy04.github.io/my_tools/) once it is
+Open the [GitHub Pages app](https://rnpy04.github.io/junk-drawer/) once it is
 deployed, or open [`web/index.html`](web/index.html) locally in a modern
 browser. The clipboard tool needs a secure browser context such as GitHub Pages
 or `localhost`.
@@ -43,8 +43,8 @@ or `localhost`.
 ### Python tools
 
 ```bash
-git clone https://github.com/Rnpy04/my_tools.git
-cd my_tools
+git clone https://github.com/Rnpy04/junk-drawer.git
+cd junk-drawer
 python tools/cli/code-count/main.py --help
 ```
 
