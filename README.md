@@ -1,64 +1,85 @@
 # My Tools
 
-A privacy-first collection of browser and Python utilities for calendars, text,
-data, files, images, code, and day-to-day automation.
+> Privacy-first browser and Python utilities for text, data, files, calendars,
+> images, and developer workflows.
 
-The repository is being prepared as a public, source-first collection. Each
-tool is independent, so dependencies and usage can differ between directories.
+[![GitHub Pages](https://img.shields.io/badge/Web%20app-GitHub%20Pages-1455d9?logo=githubpages&logoColor=white)](https://rnpy04.github.io/my_tools/)
+[![License](https://img.shields.io/badge/License-MIT-0b7a5f)](LICENSE)
+[![Privacy](https://img.shields.io/badge/Privacy-local--first-047857)](web/README.md)
 
-## Use it in your browser
+**[Open the web app](https://rnpy04.github.io/my_tools/)** ·
+**[Browse the catalog](docs/TOOL-CATALOG.md)** ·
+**[Read the setup guide](docs/GETTING-STARTED.md)**
 
-The dependency-free web application is in [`web/`](web/). After GitHub Pages
-is enabled, it will be available at:
+My Tools is a curated collection of focused utilities. The web app works in a
+modern browser without an account or backend; browser-based tools process your
+text and files locally. Local Python tools are included for tasks that need
+filesystem access, native packages, or more control than a browser can safely
+provide.
 
-```text
-https://rnpy04.github.io/my_tools/
-```
+## What you can use today
 
-The browser tools process text and files locally. They do not upload user
-content to a backend.
+| In the web app | In the Python collection |
+| --- | --- |
+| Persian calendar and date difference | Backup, rename, duplicate, and disk tools |
+| Text cleanup, analysis, and comparison | Document, PDF, image, and archive utilities |
+| CSV/JSON conversion and local download | Code, data, network, and mock-server tools |
+| Image resize and format conversion | FFmpeg-based media compression and merge |
+| Passwords, UUIDs, Base64, and SHA-256 | Offline developer and Jalali-calendar utilities |
+| Code counter, clipboard, and file helper | Reusable Python helper libraries |
 
-## Tool catalog
+## Quick start
 
-The complete catalog is maintained in [docs/TOOL-CATALOG.md](docs/TOOL-CATALOG.md).
-It groups the browser tools, local command-line tools, and reusable libraries.
+### Web app
 
-## Getting started
+Open the [GitHub Pages app](https://rnpy04.github.io/my_tools/) once it is
+deployed, or open [`web/index.html`](web/index.html) locally in a modern
+browser. The clipboard tool needs a secure browser context such as GitHub Pages
+or `localhost`.
 
-1. Clone the repository.
-2. Create a virtual environment for the tool you want to run.
-3. Install only that tool's dependencies.
-4. Read its source file and run its documented command or graphical entry point.
-
-For command-line tools that provide help, use:
+### Python tools
 
 ```bash
-python path/to/main.py --help
+git clone https://github.com/Rnpy04/my_tools.git
+cd my_tools
+python tools/cli/code-count/main.py --help
 ```
 
-Many scripts are small standalone utilities and may need additional packages
-such as `PyPDF2`, `python-docx`, or media-processing tools. Browser tools need
-only a current web browser.
+Each tool is intentionally independent. Install only the dependencies required
+by the tool you want to use and review the source before running operations
+that rename, merge, overwrite, or delete local files.
 
-## Repository standards
+## Repository map
 
-- Do not commit credentials, API keys, account sessions, or personal documents.
-- Keep generated media, build output, virtual environments, and IDE settings local.
-- Prefer English names, documentation, command output, and user-facing UI for
-  new public tools.
-- Review file-changing utilities on copies of your files before using them.
+```text
+web/                  Browser-based tools and GitHub Pages source
+tools/cli/            Curated local command-line tools
+tools/libraries/      Reusable Python helpers
+tools/experimental/   Promising prototypes still being polished
+uni/                  Coursework archive, separate from the product
+docs/                 Catalog, setup, release, and contribution documentation
+```
 
-## Web interface
+The complete categorization and publication status is in
+[the tool catalog](docs/TOOL-CATALOG.md).
 
-The GitHub Pages web application has an English UI for tools that can run
-entirely on the client. Python tools that need local filesystem access, native
-packages, or long-running work remain downloadable source tools.
+## Safety and privacy
+
+- Browser tools do not upload your text or files to a backend.
+- `private/` is ignored and is never part of the public repository.
+- Account sessions, local documents, build artifacts, and virtual environments
+  are excluded by `.gitignore`.
+- Test file-changing tools on copies of important data first.
+
+If you find a security issue, follow the private-reporting guidance in
+[SECURITY.md](SECURITY.md) rather than publishing sensitive details in an issue.
 
 ## Contributing
 
-Issues and focused pull requests are welcome. Please keep changes scoped to a
-single tool and include clear setup and usage notes.
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), keep
+each pull request focused, and include safe sample data or clear reproduction
+steps where appropriate.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
