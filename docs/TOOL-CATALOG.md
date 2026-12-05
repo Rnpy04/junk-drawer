@@ -16,7 +16,7 @@ Clipboard, and File Helper.
 | File operations | `tools/cli/` | Backup, Bulk Rename, Duplicate Finder, Disk Analyzer, File Converter. |
 | Files and network | `tools/cli/files/`, `tools/cli/network*/` | Folder organizer, file search, link downloader, network diagnostics. |
 | Code and data | `tools/cli/` | Code Count, Code Doctor, Data Kit, Text Diff, Text Toolkit. |
-| Documents | `tools/cli/documents/` | PDF editing, PDF-to-Word/PPT/text, image-to-PDF, merge, and ZIP tools. |
+| Documents | `tools/cli/documents/` | PDF editing, page-range extraction, PDF-to-Word/PPT/text, image-to-PDF, merge, and ZIP tools. |
 | Media | `tools/cli/media/` | FFmpeg-based compression and merge utilities. |
 | Developer | `tools/cli/developer/` | Local JSON-backed mock server. |
 | Reference | `tools/cli/offline-reference/`, `tools/cli/jalali-calendar/` | Offline developer helpers and Jalali calendar. |

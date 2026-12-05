@@ -24,9 +24,9 @@ def calculate_rtt_timeout(sample_rtt_list, initial_estimated, initial_dev, alpha
     return results
 
 # ========== مثال با اعداد سوال شما (ترتیب داده شده در متن) ==========
-sample_list = [120,140,160]   # ترتیب سوال
+sample_list = [402,31,10]   # ترتیب سوال
 initial_est = 100
-initial_dev = 10
+initial_dev = 5
 
 output = calculate_rtt_timeout(sample_list, initial_est, initial_dev)
 

@@ -29,5 +29,5 @@ N = 10      # آستانه (مثلاً ۵۰ کاربر)
 
 
 prob_max_10 = cumulative_probability(M, p, N, greater_than=False)
-print(f"P(X ≤ N) = {prob_max_10:.8f}")         # خروجی: حدود 0.999... (بسیار نزدیک به ۱)
-print(f"P(X > N) = {1-prob_max_10:.8f}") 
+print(f"P(X ≤ {N}) = {prob_max_10:.8f}")         # خروجی: حدود 0.999... (بسیار نزدیک به ۱)
+print(f"P(X > {N}) = {1-prob_max_10:.8f}")
